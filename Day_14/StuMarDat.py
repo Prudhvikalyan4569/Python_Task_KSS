@@ -1,4 +1,4 @@
-# Student Marks DataFrame Analysis
+
 A DataFrame:
 data = pd.DataFrame({
 "Name": ["A", "B", "C"],
@@ -6,8 +6,8 @@ data = pd.DataFrame({
 "Science": [90, 60, 70]
 })
 Task:
-● Add a new column Total = Math + Science
-● Find the student with the highest total marks
+ Add a new column Total = Math + Science
+ Find the student with the highest total marks
 
 
 import pandas as pd

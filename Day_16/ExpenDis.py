@@ -1,11 +1,4 @@
-# Expense Distribution Pie Chart
-Scenario:
-Monthly expenses:
-expenses = np.array([500, 300, 200])
-labels = ["Food", "Rent", "Travel"]
-Task:
-● Create a pie chart
-● Show percentage distribution
+
 
 
 
