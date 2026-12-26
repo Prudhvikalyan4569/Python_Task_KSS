@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f7"><title>Login | Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-layout">
+    <section class="login-brand-panel">
+      <div class="login-decoration decor-one"></div><div class="login-decoration decor-two"></div>
+      <div class="login-brand-content">
+        <span class="login-cap"><i data-lucide="graduation-cap"></i></span>
+        <h1>Student Management<br>System</h1>
+        <div class="login-brand-line"></div>
+        <p>Welcome back</p>
+      </div>
+      <div class="login-wave"></div>
+    </section>
+    <section class="login-form-side">
+      <form class="login-card" method="POST" action="{{ url_for('login') }}">
+        <div class="login-card-icon"><i data-lucide="user-round"></i></div>
+        <span class="eyebrow">STUDENT PORTAL</span>
+        <h2>Sign in</h2>
+        <p class="login-subtitle">Enter your account details to continue.</p>
+        {% if error %}<div class="login-error" role="alert">{{ error }}</div>{% endif %}
+        <label for="username">Username</label>
+        <div class="login-input"><i data-lucide="user"></i><input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" required autofocus></div>
+        <label for="password">Password</label>
+        <div class="login-input"><i data-lucide="lock-keyhole"></i><input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+        <button class="login-submit" type="submit"><i data-lucide="log-in"></i> Login</button>
+        <p class="login-hint">Administrator access</p>
+      </form>
+    </section>
+  </main>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { animate } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+    if (window.lucide) lucide.createIcons();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const brand = document.querySelector('.login-brand-content');
+    const card = document.querySelector('.login-card');
+    if (!reduceMotion) {
+      animate(brand, { opacity: [0, 1], x: [-28, 0] }, { duration: 0.75, ease: [0.22, 1, 0.36, 1] });
+      animate(card, { opacity: [0, 1], y: [26, 0], scale: [0.97, 1] }, { duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] });
+      const wave = document.querySelector('.login-wave');
+      if (wave) animate(wave, { y: [0, -12, 0] }, { duration: 6, repeat: Infinity, ease: 'easeInOut' });
+    }
+    document.getElementById('togglePassword').addEventListener('click', () => {
+      const input = document.getElementById('password');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      document.getElementById('togglePassword').innerHTML = show ? '<i data-lucide="eye-off"></i>' : '<i data-lucide="eye"></i>';
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body></html>

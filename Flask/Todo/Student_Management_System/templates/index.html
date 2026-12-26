@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff8f5">
+    <title>Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" aria-label="Student Management System home">
+            <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+            <span class="brand-name">Student <b>Management</b> System</span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+            <a href="/" class="nav-link" data-page="home"><i data-lucide="house"></i><span>Home</span></a>
+            <a href="/add-student" class="nav-link" data-page="add-student"><i data-lucide="user-round-plus"></i><span>Add Student</span></a>
+            <a href="/view-students" class="nav-link" data-page="view-students"><i data-lucide="users-round"></i><span>View Students</span></a>
+            <a href="/dashboard" class="nav-link" data-page="dashboard"><i data-lucide="chart-no-axes-column-increasing"></i><span>Dashboard</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-icon"><i data-lucide="sparkles"></i></span>
+                <p>Keep your student records organised and up to date.</p>
+            </div>
+            <div class="sidebar-foot">STUDENT PORTAL <span>•</span> v1.0</div>
+        </div>
+    </aside>
+
+    <section class="main-area">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+            <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="pageTitle">Home</strong></div>
+            <div class="topbar-right">
+                <span class="topbar-date" id="todayLabel"></span>
+                <div class="topbar-user"><div class="avatar"><i data-lucide="user-round"></i></div><form method="POST" action="/logout" class="logout-form"><button class="logout-button" type="submit" title="Logout"><i data-lucide="log-out"></i><span>Logout</span></button></form></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="page-view" id="homePage">
+                <div class="home-hero">
+                    <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+                    <div class="hero-copy home-title-only">
+                        <h1>Student Management System</h1>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="art-halo"></div>
+                        <div class="art-cap"><i data-lucide="graduation-cap"></i></div>
+                        <div class="book book-back"></div><div class="book book-front"></div>
+                        <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div>
+                    </div>
+                    <div class="hero-wave"></div>
+                    <div class="hero-footer"><span>Simple. Organised. Efficient.</span><span>STUDENT PORTAL</span></div>
+                </div>
+            </section>
+
+            <section class="page-view" id="addPage" hidden>
+                <div class="page-heading">
+                    <div><span class="eyebrow">STUDENT RECORDS</span><h1 id="formHeading">Add Student</h1><p>Enter the student's details below.</p></div>
+                    <span class="heading-icon peach"><i data-lucide="user-round-plus"></i></span>
+                </div>
+                <div class="panel form-panel">
+                    <div class="panel-heading"><div><h2>Student Information</h2><p>Fields marked with * are required.</p></div><span class="step-pill">NEW RECORD</span></div>
+                    <form id="studentForm" class="student-form">
+                        <div class="form-group"><label for="name">Student Name <b>*</b></label><div class="input-wrap"><i data-lucide="user-round"></i><input id="name" name="name" type="text" placeholder="Enter full name" maxlength="100" required></div></div>
+                        <div class="form-group"><label for="age">Age <b>*</b></label><div class="input-wrap"><i data-lucide="calendar-days"></i><input id="age" name="age" type="number" min="1" max="150" placeholder="Enter age" required></div></div>
+                        <div class="form-group"><label for="course">Course <b>*</b></label><div class="input-wrap"><i data-lucide="book-open"></i><input id="course" name="course" type="text" placeholder="e.g. Computer Science" maxlength="100" required></div></div>
+                        <div class="form-group"><label for="email">Email Address</label><div class="input-wrap"><i data-lucide="mail"></i><input id="email" name="email" type="email" placeholder="student@example.com" maxlength="150"></div></div>
+                        <div class="form-group"><label for="phone">Phone Number</label><div class="input-wrap"><i data-lucide="phone"></i><input id="phone" name="phone" type="tel" placeholder="Enter phone number" maxlength="25"></div></div>
+                        <div class="form-group"><label for="address">Address</label><div class="input-wrap"><i data-lucide="map-pin"></i><input id="address" name="address" type="text" placeholder="Enter address" maxlength="255"></div></div>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit" id="saveButton"><i data-lucide="user-plus"></i><span>Add Student</span></button><button class="btn btn-soft" type="button" id="cancelButton" hidden>Cancel</button></div>
+                    </form>
+                    <div class="status-message" id="formMessage" role="status" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section class="page-view" id="studentsPage" hidden>
+                <div class="page-heading">
+                    <div><span class="eyebrow">STUDENT DIRECTORY</span><h1>View Students</h1><p>Search, edit and manage all registered students.</p></div>
+                    <a class="btn btn-primary" href="/add-student"><i data-lucide="plus"></i><span>Add Student</span></a>
+                </div>
+                <div class="panel">
+                    <div class="list-toolbar"><div><h2>All Students <span class="count-pill" id="studentCount">0</span></h2><p>Your complete student directory.</p></div><label class="search-box"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Search students..."></label></div>
+                    <div class="table-wrap">
+                        <table><thead><tr><th>STUDENT</th><th>AGE</th><th>COURSE</th><th>CONTACT</th><th class="actions-head">ACTIONS</th></tr></thead><tbody id="studentTableBody"><tr><td colspan="5" class="loading-cell">Loading students...</td></tr></tbody></table>
+                    </div>
+                    <div class="status-message" id="listMessage" role="status" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section class="page-view" id="dashboardPage" hidden>
+                <div class="page-heading"><div><span class="eyebrow">AT A GLANCE</span><h1>Dashboard</h1><p>A quick overview of your student records.</p></div><span class="heading-icon lavender"><i data-lucide="chart-no-axes-combined"></i></span></div>
+                <div class="stats-grid">
+                    <article class="stat-card"><span class="stat-icon peach"><i data-lucide="users-round"></i></span><span class="stat-label">TOTAL STUDENTS</span><strong id="totalStudents">—</strong><small>Registered student records</small></article>
+                    <article class="stat-card"><span class="stat-icon lavender"><i data-lucide="book-open"></i></span><span class="stat-label">TOTAL COURSES</span><strong id="totalCourses">—</strong><small>Different courses represented</small></article>
+                    <article class="stat-card"><span class="stat-icon mint"><i data-lucide="user-round-check"></i></span><span class="stat-label">LATEST STUDENT</span><strong class="latest-name" id="latestStudent">—</strong><small>Most recently added record</small></article>
+                </div>
+                <div class="panel recent-panel"><div class="panel-heading"><div><h2>Recently Added Students</h2><p>The latest entries in your directory.</p></div><a class="text-link" href="/view-students">View all <i data-lucide="arrow-up-right"></i></a></div><div id="recentStudents" class="recent-list"><div class="empty-state">Loading records...</div></div></div>
+            </section>
+        </main>
+        <footer class="main-footer"><span>Student Management System</span><span>Made for organised student records</span></footer>
+    </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
